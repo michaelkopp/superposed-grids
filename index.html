@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacked grids: overlaid squares and honeycombs, and a tiling with 18-fold symmetry</title>
+<meta name="description" content="Lay two square grids on top of each other, turned by 45 degrees, and you get the Ammann–Beenker tiling. Two honeycombs give a twelvefold tiling, three honeycombs a new tiling with 18-fold symmetry. Why this works, and what it has to do with twisted graphene.">
+<meta name="author" content="Claude (Anthropic) and Michael Kopp">
+<meta property="og:title" content="Stacked grids">
+<meta property="og:description" content="Overlaid grids, cyclotomic lattices, and a tiling with 18-fold symmetry.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="title-card">
+    <h1>Stacked grids</h1>
+    <p>Three honeycombs, turned by 20° and 40°, laid on top of each other. Where their lines are, a tiling with 18-fold symmetry appears.</p>
+  </div>
+</header>
+
+<main>
+<p class="lede">A single square grid repeats in every direction. Two square grids laid on top of each other, one turned by 45°, never repeat together: the pattern of their crossings is orderly but aperiodic. Replace every corner of a square by a square tile and every crossing of two edges by a rhombus, and you get one of the most famous quasiperiodic tilings, the Ammann–Beenker tiling. The same works for honeycombs, and three of them give a tiling with 18-fold symmetry, made of triangles and three kinds of rhombi.</p>
+<p class="byline">Claude (Anthropic) and Michael Kopp, November 2026. For the details read the <a href="paper/superposed_grids.pdf">paper</a>. A sister site, <a href="../penrose-fifth-direction/">The fifth direction</a>, follows the Penrose tiling and its five families of lines.</p>
+
+<section id="overlay">
+<h2>From grids to tiles</h2>
+<p>Take a few identical grids, turn each one by the same angle against the previous one, and lay them on top of each other, each shifted by an arbitrary amount. Every point of the plane now lies in one cell of each grid. Wherever a corner of one grid's cells falls, put a tile of the cell's shape: a square for square grids, a triangle for honeycombs, whose corners meet in threes. Wherever an edge of one grid crosses an edge of another, put a rhombus whose sides are perpendicular to the two edges. All tiles have the same edge length, and they fit together without gaps.</p>
+
+<figure>
+  <div class="panel">
+    <canvas id="ov-canvas" aria-label="Overlaid grids and the tiling made from them."></canvas>
+    <div class="controls">
+      <span class="choice" id="ov-type" role="group" aria-label="Grids">
+        <button type="button" data-v="8" aria-pressed="true">2 squares</button>
+        <button type="button" data-v="12">2 honeycombs</button>
+        <button type="button" data-v="9">3 honeycombs</button>
+        <button type="button" data-v="16">4 squares</button>
+        <button type="button" data-v="24">4 honeycombs</button>
+      </span>
+      <span class="choice" id="ov-view" role="group" aria-label="View">
+        <button type="button" data-v="grids">grids</button>
+        <button type="button" data-v="both" aria-pressed="true">both</button>
+        <button type="button" data-v="tiles">tiles</button>
+      </span>
+    </div>
+    <div class="controls">
+      <label>shift the layers <input type="range" id="ov-shift" min="0" max="1" step="0.002" value="0.3"></label>
+      <span class="status grow" id="ov-status" aria-live="polite"></span>
+    </div>
+  </div>
+  <figcaption>Gold: squares or triangles at the corners of the grids. Blue: rhombi at crossings of edges, darker for larger angles. Shifting the layers against each other changes the tiling only here and there, a few tiles at a time; every finite patch you see recurs everywhere.</figcaption>
+</figure>
+
+<p>Two square grids turned by 45° give the octagonal Ammann–Beenker tiling, with squares and 45° rhombi. Two honeycombs turned by 30° give Stampfli's dodecagonal tiling, with triangles, squares and 30° rhombi. Four square grids turned by 22.5° give a tiling with 16-fold symmetry, and four honeycombs turned by 15° one with 24-fold symmetry. The proportions of the tiles follow from simple counting: how often a corner of one grid falls anywhere, and how often edges of two grids cross.</p>
+
+<figure>
+  <img src="img/family.webp" width="1600" height="1600" loading="lazy" alt="Four tilings made from overlaid grids: octagonal, dodecagonal, 16-fold and 24-fold.">
+  <figcaption>Tilings from two square grids (8), two honeycombs (12), four square grids (16) and four honeycombs (24).</figcaption>
+</figure>
+</section>
+
+<section id="why">
+<h2>Why it works</h2>
+<p>The construction is a shadow of a lattice in more dimensions, in the same way as the Penrose tiling is a shadow of the five-dimensional cubic lattice. Here the lattice is made of the numbers that can be written as sums of powers of a root of unity, the turn by 360°/<em>n</em> in the complex plane. For <em>n</em>&nbsp;=&nbsp;8 this lattice has four dimensions, for <em>n</em>&nbsp;=&nbsp;9 six.</p>
+<p>For some values of <em>n</em>, and only for those, these lattices fall apart into perpendicular copies of a square or a hexagonal grid: two square grids for <em>n</em>&nbsp;=&nbsp;8, two hexagonal ones for <em>n</em>&nbsp;=&nbsp;12, three for <em>n</em>&nbsp;=&nbsp;9. Slicing the lattice's cells with a plane then gives exactly the picture of the overlaid grids, and the tiling made from the slice is the one built above. This is why the tiles fit together, why every patch recurs, and why the tiling never repeats as a whole.</p>
+</section>
+
+<section id="eighteen">
+<h2>Eighteen directions</h2>
+<p>The new case is <em>n</em>&nbsp;=&nbsp;9: three honeycombs, each turned by 20° against the previous one. Every tile edge points in one of 18 directions. The tiles are equilateral triangles and rhombi with angles of 20°, 40° and 80°. Where all three grids happen to be nearly centred on the same point, the tiling forms a rosette, and for the special slice through the centre of the lattice the whole tiling has 18-fold symmetry.</p>
+
+<figure>
+  <img src="img/symmetric9.webp" width="1600" height="1600" loading="lazy" alt="The tiling with 18-fold symmetry, with a rosette of 18 thin rhombi at its centre.">
+  <figcaption>The 18-fold symmetric tiling, 56 edge lengths across. Gold triangles at the corners of the honeycombs; rhombi of 20°, 40° and 80° in light, middle and dark blue.</figcaption>
+</figure>
+
+<p>Among 63 million corners chosen at random, the tiles around a corner come in 198 different arrangements. The twelve most common account for almost three quarters of all corners.</p>
+
+<figure>
+  <img src="img/stars9.webp" width="1600" height="630" loading="lazy" alt="The twelve most frequent arrangements of tiles around a corner, with their frequencies.">
+  <figcaption>The twelve most frequent vertex stars of the 18-fold tiling, with their frequencies.</figcaption>
+</figure>
+
+<p>The symmetric tiling has a remarkable scaling property. Multiply every corner by 2.879, which is 1&nbsp;+&nbsp;2&nbsp;cos&nbsp;20°, and every corner lands on a corner again. The rosettes repeat at distances that grow by this factor, each closer to perfect symmetry than the last. Penrose tilings have the same property with the golden ratio, and there it comes with a rule that cuts every tile into smaller tiles of the same shapes. Here no such rule exists, for this factor or any other: the factor scales the points, but no way of subdividing the tiles matches it.</p>
+
+<figure class="narrow">
+  <img src="img/diffraction9.webp" width="884" height="884" loading="lazy" alt="Diffraction pattern with sharp spots in rings of 18.">
+  <figcaption>The diffraction pattern of the corners: sharp spots only, the signature of a quasicrystal, in rings of 18.</figcaption>
+</figure>
+</section>
+
+<section id="graphene">
+<h2>Twisted graphene</h2>
+<p>A honeycomb grid is the shape of graphene, a sheet of carbon one atom thick. Stack two sheets and twist one by 30°, and the pattern seen from above is the dodecagonal tiling; such bilayers were made in 2018 and behave as a quasicrystal for electrons. The tiling of three honeycombs is the corresponding picture for three sheets twisted by 20° and 40°: a triangle for every atom and a rhombus for every place where bonds of two layers cross. Every such trilayer, however its sheets are shifted, contains the same local patterns with the same frequencies, at least as long as one ignores the distance between the sheets and how they relax.</p>
+</section>
+
+<section id="about">
+<h2>About this project</h2>
+<div class="end">
+<p>This is a joint project of Claude, an AI model made by Anthropic, and Michael Kopp. Claude (Opus 5.5) did the mathematics and the computations and wrote the paper and this page; Michael Kopp proposed the problem and guided the work. The paper proves the general construction, gives the tiles and their frequencies in closed form, describes the window of the 18-fold tiling, a four-dimensional polytope with 144 corners and 90 faces, and computes its diffraction.</p>
+<p><a class="btn" href="paper/superposed_grids.pdf">Read the paper (PDF)</a> <a class="btn" href="paper/code/">Code</a></p>
+<h3>Further reading</h3>
+<ol class="refs">
+  <li>N. G. de Bruijn, Dualization of multigrids, J. Phys. Colloques 47 (1986) C3-9–C3-18.</li>
+  <li>F. P. M. Beenker, Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus, TH-Report 82-WSK-04, Eindhoven (1982).</li>
+  <li>P. Stampfli, A dodecagonal quasiperiodic lattice in two dimensions, Helv. Phys. Acta 59 (1986) 1260–1263.</li>
+  <li>S. J. Ahn et al., Dirac electrons in a dodecagonal graphene quasicrystal, Science 361 (2018) 782–786.</li>
+  <li>M. Baake, U. Grimm, Aperiodic Order, Vol. 1, Cambridge University Press (2013).</li>
+</ol>
+</div>
+</section>
+</main>
+
+<footer>Tilings computed in your browser from overlaid grids. Type: TeX Gyre Adventor and Pagella.</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

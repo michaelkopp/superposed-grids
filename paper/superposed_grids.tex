@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[margin=2cm,columnsep=0.7cm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cD}{\mathfrak{D}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\Large\bfseries SUPERPOSED SQUARE AND HEXAGONAL GRIDS\\[2pt] AS SECTIONS OF CYCLOTOMIC LATTICES,\\[2pt] AND A TILING WITH 18-FOLD SYMMETRY\par}
+\vspace{12pt}
+{\large Claude (Anthropic)\textsuperscript{$*$}\qquad Michael Kopp\textsuperscript{$\dagger$}\par}
+\vspace{6pt}
+November 9, 2026
+\end{center}
+\vspace{10pt}
+}]
+
+\begingroup
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\footnotetext[1]{Claude Opus 5.5, model string \texttt{claude-opus-5-5}, run as an agent with file, shell and browser access at extra reasoning effort; the Python computations ran in its workspace and the Mathematica computations on the second author's computer. Work carried out in October and November 2026.}
+\footnotetext[2]{Corresponding author: \texttt{mkopp911@gmail.com}}
+\endgroup
+
+\begin{abstract}
+For $n=2^a\ge 8$, and for $n=2^a3^b>6$ with $b\ge 1$, the ring $\Z[\zeta_n]$ with its trace form is the orthogonal sum of $d=\varphi(n)/2$ rotated copies of the square lattice $\Z[i]$, respectively of the hexagonal lattice $\Z[\omega]$. We show that the tiling of the plane dual to a generic section of the Voronoi tessellation of $\Z[\zeta_n]$, embedded by all its complex places, is the dual of the superposition of $d$ square or hexagonal grids rotated by multiples of $2\pi/n$. For $d=2$ these are the Ammann--Beenker and the Stampfli tilings. The tiles are unit squares or equilateral triangles at the vertices of the grids and unit rhombi at the crossings of their edges, and we give the tile sets and their frequencies in closed form. For $n=9$ the construction yields a tiling with 18-fold symmetry by equilateral triangles and rhombi with angles $\pi/9$, $2\pi/9$ and $4\pi/9$, the dual of three hexagonal grids rotated by $2\pi/9$. Its window is a four-dimensional polytope with 144 vertices and 90 facets. Multiplication by the Pisot unit $1+2\cos(\pi/9)$ maps the vertex set of the symmetric tiling into itself and orders its near-symmetric rosettes in a hierarchy, but no unit of $\Z[\zeta_9]$ is the inflation factor of a substitution rule. A sample of $6.3\times10^7$ points of the window meets 198 vertex stars, whose frequencies we estimate, and the diffraction, which is pure point, with Bragg peaks on twice the inverse different of $\Z[\zeta_9]$. Superposed hexagonal grids are the projected structures of graphene multilayers with equal twist angles $\pi/(3d)$.
+\end{abstract}
+
+\section{Introduction}
+
+Several of the best known quasiperiodic tilings of the plane arise from superpositions of periodic grids. De Bruijn obtained the Penrose rhombus tilings as duals of pentagrids~\cite{deBruijn81}, and the Ammann--Beenker tiling is the dual of the superposition of two square grids rotated by $\pi/4$~\cite{Beenker82,SSL85}. Stampfli constructed a dodecagonal tiling by triangles, squares and $30^\circ$ rhombi from two hexagonal grids rotated by $\pi/6$~\cite{Stampfli86}, and Korepin, G\"ahler and Rhyner identified it with a projection tiling of the orthogonal sum of two hexagonal lattices~\cite{KGR88}. The same tiling describes the atomic structure of graphene bilayers twisted by $30^\circ$~\cite{Ahn18}.
+
+In each of these examples the lattice is a ring of cyclotomic integers $\Z[\zeta_n]$, embedded in $\C^d$ by its complex places: $\Z[\zeta_8]\cong\Z^4$ and $\Z[\zeta_{12}]\cong A_2\perp A_2$ for the trace form. By theorems of Popov and Zarhin~\cite{PZ21}, the ring of integers of a number field with its trace form is similar to a cubic lattice exactly when the field is $\Q(\zeta_{2^a})$, and to an orthogonal sum of copies of $A_2$ exactly when it is $\Q(\zeta_{2^a3^b})$ with $a,b\ge1$. The purpose of this note is to describe the tilings obtained from all these lattices by the dualisation method of Kramer and Schlottmann and of Oguey, Duneau and Katz~\cite{KS89,ODK88}, and to study in detail the first new member, $n=9$, which gives a tiling with 18-fold symmetry.
+
+Section~\ref{sec:sum} recalls the orthogonal decomposition. Section~\ref{sec:overlay} shows that the section of the Voronoi tessellation is the common refinement of $d$ square or hexagonal grids (Theorem~\ref{thm:overlay}), and Section~\ref{sec:tiles} determines the tiles and their frequencies (Theorem~\ref{thm:tiles}). Section~\ref{sec:nine} treats $n=9$: the window and the vertex stars (\S\ref{ssec:window}), the action of the units, which yields an inflation of the vertex set but no substitution rule (\S\ref{ssec:units}), the rosettes (\S\ref{ssec:rosettes}) and the diffraction (\S\ref{ssec:diffraction}). Section~\ref{sec:graphene} comments on twisted graphene multilayers.
+
+\section{Cyclotomic lattices as orthogonal sums}\label{sec:sum}
+
+Let $n\ge3$, $\zeta=e^{2\pi i/n}$, $K=\Q(\zeta)$ and $\cO=\Z[\zeta]$. Let $R_n=\{k: 1\le k<n/2,\ \gcd(k,n)=1\}$, so that $d=|R_n|=\varphi(n)/2$, and let $\sigma_k\colon K\to\C$ be the embedding with $\sigma_k(\zeta)=\zeta^k$. The map $\iota\colon K\to\C^d$, $\iota(x)=(\sigma_k(x))_{k\in R_n}$, embeds $\cO$ as a lattice in $\C^d\cong\R^{2d}$, and for the real inner product $\langle u,v\rangle=\operatorname{Re}\sum_k u_k\overline{v_k}$,
+\begin{equation}\label{eq:trace}
+\langle\iota(x),\iota(y)\rangle=\tfrac12\Tr_{K/\Q}(x\bar y).
+\end{equation}
+We call $E=\C\times\{0\}$, the coordinate of $\sigma_1$, the physical plane and $E^\perp=\{0\}\times\C^{d-1}$ the internal space, and write $x^*=(\sigma_k(x))_{k\in R_n\setminus\{1\}}$ for the internal image of $x\in K$.
+
+Let $\omega=e^{2\pi i/3}$. We say that $n$ is of \emph{square type} if $n=2^a$ with $a\ge3$, and put $m=4$, $\Z[\zeta_m]=\Z[i]$; and that $n$ is of \emph{hexagonal type} if $n=2^a3^b$ with $b\ge1$ and $n>6$, and put $m=3$, $\Z[\zeta_m]=\Z[\omega]$. For $k\in R_n$ let $\tau_k$ be the identity if $k\equiv1\pmod m$ and complex conjugation if $k\equiv-1\pmod m$; then $\sigma_k(a)=\tau_k(a)$ for $a\in\Z[\zeta_m]$.
+
+\begin{proposition}\label{prop:sum}
+Let $n$ be of square or hexagonal type. Then
+\[
+\cO=\bigoplus_{j=0}^{d-1}\zeta^j\,\Z[\zeta_m],
+\]
+the summands are pairwise orthogonal for~\eqref{eq:trace}, and $\langle\iota(\zeta^ja),\iota(\zeta^ja)\rangle=d\,|a|^2$ for $a\in\Z[\zeta_m]$. Thus $\iota(\cO)$ is the orthogonal sum of $d$ copies of the square lattice, respectively of the hexagonal lattice, scaled by $\sqrt d$.
+\end{proposition}
+
+\begin{proof}
+In both cases $\zeta^d\in\Z[\zeta_m]$: for $n=2^a$ we have $d=n/4$ and $\zeta^d=i$; for $n=2^a3^b$ with $a\ge1$ we have $d=n/6$ and $\zeta^d=e^{\pi i/3}$; for $n=3^b$ we have $d=n/3$ and $\zeta^d=\omega$. Since $[K:\Q(\zeta_m)]=\varphi(n)/2=d$, the polynomial $X^d-\zeta^d$ is the minimal polynomial of $\zeta$ over $\Q(\zeta_m)$, so $1,\zeta,\dots,\zeta^{d-1}$ is a basis of $K$ over $\Q(\zeta_m)$, and $\cO=\Z[\zeta_m][\zeta]=\bigoplus_{j<d}\zeta^j\Z[\zeta_m]$. The conjugates of $\zeta$ over $\Q(\zeta_m)$ are $\zeta\eta$ with $\eta^d=1$, hence $\Tr_{K/\Q(\zeta_m)}(\zeta^t)=\zeta^t\sum_{\eta^d=1}\eta^t=0$ for $0<|t|<d$. For $a,b\in\Z[\zeta_m]$ and $0\le j,l<d$ this gives
+\[
+\Tr_{K/\Q}\bigl(\zeta^ja\,\overline{\zeta^lb}\bigr)=\Tr_{\Q(\zeta_m)/\Q}\bigl(a\bar b\,\Tr_{K/\Q(\zeta_m)}(\zeta^{j-l})\bigr),
+\]
+which vanishes for $j\ne l$; for $j=l$ it equals $d\Tr_{\Q(\zeta_m)/\Q}(|a|^2)$, that is, $2d|a|^2$.
+\end{proof}
+
+The proposition gives $\Z[\zeta_8]\cong\Z^4$, $\Z[\zeta_{16}]\cong\Z^8$, $\Z[\zeta_{12}]\cong A_2^2$, $\Z[\zeta_9]\cong A_2^3$, $\Z[\zeta_{24}]\cong A_2^4$ and $\Z[\zeta_{36}]\cong A_2^6$, up to scale; by~\cite[Thms.~1.2, 1.3]{PZ21} no other ring of integers of a number field has a trace form similar to a cubic lattice or to a sum of copies of $A_2$. Since $\Q(\zeta_{2r})=\Q(\zeta_r)$ for odd $r$, the values $n=18,54,\dots$ repeat $n=9,27,\dots$ and are omitted below.
+
+\section{Sections of the Voronoi tessellation}\label{sec:overlay}
+
+Let $V\subset\C^d$ be the Voronoi cell of $\iota(\cO)$ at the origin and $W=\pi^\perp(V)\subset E^\perp$ its projection to internal space. For $q\in E^\perp$ the affine plane $E_q=E+q$ meets the cell $\iota(\lambda)+V$ of $\lambda\in\cO$ in the convex polygon
+\[
+C_\lambda(q)=\{x\in\C:\ (x,q)\in\iota(\lambda)+V\},
+\]
+which is non-empty if and only if $q-\lambda^*\in W$. The polygons $C_\lambda(q)$ tile the plane. The tiling $T(q)$ \emph{dual to the section} has a vertex at $\lambda$ for every $\lambda$ with $C_\lambda(q)\ne\emptyset$, and a tile $\operatorname{conv}\{\lambda: x\in C_\lambda(q)\}$ for every vertex $x$ of the section~\cite{KS89,ODK88}. Its vertex set
+\[
+\Lambda(q)=\{\lambda\in\cO:\ \lambda^*\in q-W\}
+\]
+is a model set with window $-W=W$. We call $T(q)$ generic if no point of $\cO^*$ lies on the boundary of $q-W$; all generic tilings $T(q)$ are locally indistinguishable.
+
+For $n$ of square or hexagonal type let $C\subset\C$ be the Voronoi cell of $\Z[\zeta_m]$ at $0$, the square with vertices $(\pm1\pm i)/2$ or the regular hexagon with vertices $e^{i\pi/6}e^{ik\pi/3}/\sqrt3$. For $q=(q_k)_{k\in R_n\setminus\{1\}}\in E^\perp$ and $j=0,\dots,d-1$ put
+\begin{equation}\label{eq:offset}
+t_j(q)=\frac1d\sum_{k\in R_n\setminus\{1\}}\tau_k\bigl(\zeta^{-kj}q_k\bigr),
+\end{equation}
+and let $\mathcal G_j(q)$ be the tessellation of $\C$ by the polygons $d\zeta^j\bigl(C+a-t_j(q)\bigr)$, $a\in\Z[\zeta_m]$. It is a square or hexagonal grid with cell centres at distance $d$, rotated by $2\pi j/n$.
+
+\begin{theorem}\label{thm:overlay}
+Let $n$ be of square or hexagonal type and $q\in E^\perp$. For $\lambda=\sum_{j<d}\zeta^ja_j$ with $a_j\in\Z[\zeta_m]$,
+\[
+C_\lambda(q)=\bigcap_{j=0}^{d-1}d\zeta^j\bigl(C+a_j-t_j(q)\bigr).
+\]
+The section of the Voronoi tessellation by $E_q$ is therefore the common refinement of the grids $\mathcal G_j(q)$, $j=0,\dots,d-1$, and the vertex of $T(q)$ dual to a cell of the refinement is the centroid
+\[
+\lambda=\frac1d\sum_{j=0}^{d-1}c_j
+\]
+of the centres $c_j=d\zeta^j(a_j-t_j(q))$ of the grid cells whose intersection it is.
+\end{theorem}
+
+\begin{proof}
+For $a\in\C$ put $\iota_j(a)=\bigl(\sigma_k(\zeta)^j\tau_k(a)\bigr)_{k\in R_n}$; this is a real-linear map onto a plane $P_j\subset\C^d$, it extends $\iota$ on $\zeta^j\Z[\zeta_m]$, and $\langle\iota_j(a),\iota_j(b)\rangle=d\operatorname{Re}(a\bar b)$ by Proposition~\ref{prop:sum}. The planes $P_j$ are pairwise orthogonal and span $\C^d$, so the Voronoi cell of $\iota(\cO)$ is the product of the Voronoi cells $\iota_j(C)$ of the summands, and $(x,q)\in\iota(\lambda)+V$ if and only if the orthogonal projection of $(x,q)$ to $P_j$ lies in $\iota_j(C+a_j)$ for every $j$. Writing this projection as $\iota_j(z_j)$, the identity $\langle(x,q),\iota_j(a)\rangle=d\operatorname{Re}(z_j\bar a)$ for all $a\in\C$ gives, with $\operatorname{Re}\bigl(q_k\overline{\zeta^{kj}\tau_k(a)}\bigr)=\operatorname{Re}\bigl(\tau_k(\zeta^{-kj}q_k)\,\bar a\bigr)$,
+\[
+z_j=\frac{\zeta^{-j}x}{d}+t_j(q).
+\]
+Hence $(x,q)\in\iota(\lambda)+V$ if and only if $\zeta^{-j}x/d+t_j(q)\in C+a_j$ for all $j$, which is the first assertion. For the second, $a_j=c_j/(d\zeta^j)+t_j(q)$ gives $\lambda=\frac1d\sum_jc_j+\sum_j\zeta^jt_j(q)$, and $\sum_j\zeta^jt_j(q)=0$, because it is the physical component of $(0,q)=\sum_j\iota_j(t_j(q))$ and the physical component of $\iota_j(a)$ is $\zeta^ja$.
+\end{proof}
+
+The map $(x,q)\mapsto(t_j(q)-\zeta^{-j}x/d)_j$ is a real-linear isomorphism $\C\times E^\perp\to\C^d$. Every superposition of $d$ grids with the rotations of Theorem~\ref{thm:overlay} and arbitrary translations is therefore, up to a translation of the plane, the section for some $q$.
+
+\section{Tiles and frequencies}\label{sec:tiles}
+
+If $q$ is generic in the sense of Section~\ref{sec:overlay}, no vertex of one grid lies on an edge of another and no point lies on edges of three grids, since either would produce a cell $C_\lambda(q)$ that is a single point. Each vertex of the section is then either a vertex of one grid $\mathcal G_j$, lying on the boundary of three hexagons or four squares of $\mathcal G_j$ and in the interior of one cell of every other grid, or a crossing of an edge of $\mathcal G_i$ with an edge of $\mathcal G_j$, $i\ne j$. By Theorem~\ref{thm:overlay} the dual tile is, in the first case, $\zeta^j$ times a Delaunay triangle or square of $\Z[\zeta_m]$, translated, and in the second case the rhombus spanned by $\zeta^iu$ and $\zeta^jv$, where $u,v\in\Z[\zeta_m]^\times$ are the differences of the two cells of $\mathcal G_i$ and of $\mathcal G_j$ at the crossing. All edges have length~1. The angle of the rhombus is the angle between the two grid edges.
+
+\begin{theorem}\label{thm:tiles}
+Let $n$ be of square or hexagonal type and $T(q)$ generic. The tiles of $T(q)$ and their numbers per unit area are as follows.
+\begin{enumerate}
+\item Square type ($d=n/4$): unit squares, $1/d$; rhombi with acute angle $\alpha=k\pi/(2d)$ for $k=1,\dots,d-1$, each with $(2/d)\sin\alpha$. There are $d$ tile shapes.
+\item Hexagonal type: equilateral triangles, $4/(\sqrt3\,d)$; rhombi with acute angle $\alpha=k\pi/(3d)$ for $1\le k\le\lfloor3d/2\rfloor$, $k\ne d$, each with $(4/(3d))\sin\alpha$, except the square ($\alpha=\pi/2$, $d$ even) with $2/(3d)$. There are $\lfloor3d/2\rfloor$ tile shapes.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The grids $\mathcal G_j$ are rotated by $2\pi j/n$. Modulo the rotational symmetry $\pi/2$ of a square grid, respectively $\pi/3$ of a hexagonal grid, these rotations are the multiples of $\pi/(2d)$, respectively of $\pi/(3d)$: for $n=4d$ and $n=6d$ this is immediate, and for $n=3d$ with $d$ odd the rotation $2\pi j/(3d)$ is congruent to $(2j\bmod d)\,\pi/(3d)$ modulo $\pi/3$, and $j\mapsto 2j\bmod d$ is a bijection. For each $k=1,\dots,d-1$ there are therefore $d-k$ pairs of grids rotated against each other by $\delta_k=k\pi/(2d)$, respectively $k\pi/(3d)$.
+
+The physical points $x$ and the relative positions of the $d$ grids are related by the affine map $x\mapsto(\zeta^{-j}x/d+t_j(q)\bmod\Z[\zeta_m])_j$ into the torus $(\C/\Z[\zeta_m])^d$. This torus is $\R^{2d}/\iota(\cO)$, written in the coordinates $z_j$ of the proof of Theorem~\ref{thm:overlay}, and the map is the projection of $E$. Its image is dense, since $\cO^*$ is dense in $E^\perp$, and by the unique ergodicity of dense linear flows on tori every pattern of grids occurs with the frequency given by Haar measure. The numbers per unit area of vertices and of crossings are therefore those of independently and uniformly translated grids.
+
+A square grid of spacing $d$ has $1/d^2$ vertices per unit area and consists of two families of lines, each of length $1/d$ per unit area. A hexagonal grid of spacing $d$ (cell area $\sqrt3d^2/2$) has $4/(\sqrt3d^2)$ vertices per unit area, and its edges have three directions, each of length $2/(3d)$ per unit area. Two families of segments with directions at angle $\alpha$ and lengths $\ell_1,\ell_2$ per unit area cross $\ell_1\ell_2\sin\alpha$ times per unit area. Summing over the $d$ grids gives the numbers of squares and triangles.
+
+In the square case two grids rotated by $\delta$ have two pairs of line families at angle $\delta$ and two at angle $\pi/2-\delta$. The pairs of grids with $\delta_k$ and with $\delta_{d-k}=\pi/2-\delta_k$ together contribute $2(d-k)+2k=2d$ pairs of families at angle $\alpha=\delta_k$, hence $2d\sin\alpha/d^2$ rhombi. In the hexagonal case two grids rotated by $\delta$ have $3\times3$ pairs of edge directions, with angles $\delta$, $\delta+\pi/3$ and $\delta+2\pi/3$, three pairs each; as acute angles these are $\delta$, $\pi/3-\delta$ and $\min(\delta+\pi/3,\,2\pi/3-\delta)$. An acute angle $\alpha<\pi/3$ arises as $\delta_k$ with $\delta_k=\alpha$ and as $\pi/3-\delta_{k'}$ with $k'=d-k$, from $3(d-k)+3k=3d$ pairs of directions; an angle $\pi/3<\alpha<\pi/2$ arises in the same way from $\delta_k=\alpha-\pi/3$ and $\delta_{k'}=2\pi/3-\alpha$; and $\alpha=\pi/2$ arises only from $\delta=\pi/6$, from $3d/2$ pairs. With $(2/(3d))^2$ for the product of the line densities this gives the stated numbers. The angle $\pi/3$ does not occur, since no two grids are parallel.
+\end{proof}
+
+\begin{table*}[t]
+\centering
+\begin{tabular}{rllcc}
+\toprule
+$n$ & $\iota(\cO)$ & grids & acute angles of the rhombi & vertices per unit area\\
+\midrule
+8 & $\Z^4$ & 2 square, $\pi/4$ & $45^\circ$ and the square & 1.2071\\
+16 & $\Z^8$ & 4 square, $\pi/8$ & $22.5^\circ,45^\circ,67.5^\circ$ and the square & 1.2568\\
+12 & $A_2^2$ & 2 hexagonal, $\pi/6$ & $30^\circ$, $90^\circ$ & 1.2440\\
+9 & $A_2^3$ & 3 hexagonal, $\pi/9$ & $20^\circ,40^\circ,80^\circ$ & 1.2603\\
+24 & $A_2^4$ & 4 hexagonal, $\pi/12$ & $15^\circ,30^\circ,45^\circ,75^\circ,90^\circ$ & 1.2660\\
+36 & $A_2^6$ & 6 hexagonal, $\pi/18$ & multiples of $10^\circ$ up to $90^\circ$, except $60^\circ$ & 1.2700\\
+27 & $A_2^9$ & 9 hexagonal, $\pi/27$ & multiples of $(20/3)^\circ$ below $90^\circ$, except $60^\circ$ & 1.2718\\
+\bottomrule
+\end{tabular}
+\caption{The first members of the family. The third column gives the number of grids and the smallest relative rotation modulo the symmetry of a grid. In the hexagonal case the tiles are the equilateral triangle and the listed rhombi. The last column is the number of vertices per unit area, for unit edge length; it tends to $4/\pi$ as $d\to\infty$.}
+\label{tab:family}
+\end{table*}
+
+For $d=2$ the theorem gives the Ammann--Beenker tiling ($n=8$), with squares and $45^\circ$ rhombi in the ratio $1:\sqrt2$, and Stampfli's tiling ($n=12$), with triangles, squares and $30^\circ$ rhombi in the ratio $2\sqrt3:1:1$; the window of the latter is the regular dodecagon, the projection of the product of two hexagons~\cite{KGR88}. In the square case the overlay of $d$ square grids is a de Bruijn multigrid with $2d$ directions, and $T(q)$ is the corresponding rhombic tiling~\cite{SSL85,deBruijn86}. Table~\ref{tab:family} lists the first members and Figure~\ref{fig:family} shows four of them. The numbers of vertices per unit area follow from Theorem~\ref{thm:tiles}, each triangle contributing $1/2$ and each quadrilateral $1$ to the sum of corner angles divided by $2\pi$; equivalently, they equal $\vol(W)/\vol(\iota(\cO))$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{fig/fig_family.pdf}
+\caption{The tilings for $n=8$ (Ammann--Beenker), $12$ (Stampfli), $16$ and $24$, for random slices. Gold: tiles at the vertices of the grids; blue: rhombi at crossings, darker for larger angles.}
+\label{fig:family}
+\end{figure*}
+
+\section{Three hexagonal grids (\texorpdfstring{$n=9$}{n = 9})}\label{sec:nine}
+
+For $n=9$ we have $R_9=\{1,2,4\}$, $d=3$, $m=3$, $\tau_2$ is complex conjugation and $\tau_4$ the identity. The three hexagonal grids have cell centres at distance 3 and are rotated by $0$, $2\pi/9$ and $4\pi/9$, that is, modulo $\pi/3$, by $0$, $\pi/9$ and $2\pi/9$ (Figure~\ref{fig:grids}). By Theorem~\ref{thm:tiles} the tiles are the equilateral triangle and the rhombi with angles $\pi/9$, $2\pi/9$ and $4\pi/9$; these are all rhombi with angles in multiples of $\pi/9$ except the one formed by two triangles. Their numbers per unit area are
+\[
+\frac{4}{3\sqrt3},\qquad \frac49\sin\frac\pi9,\qquad\frac49\sin\frac{2\pi}9,\qquad\frac49\sin\frac{4\pi}9,
+\]
+in the ratio $\sqrt3:\sin\frac\pi9:\sin\frac{2\pi}9:\sin\frac{4\pi}9\approx 1.732:0.342:0.643:0.985$. Since $\sin\frac\pi9+\sin\frac{2\pi}9=\sin\frac{4\pi}9$, the tiling has
+\begin{equation}\label{eq:rho9}
+\rho_9=\frac{2}{3\sqrt3}+\frac89\cos\frac{\pi}{18}\approx1.26028
+\end{equation}
+vertices per unit area.
+
+The group of the 18 roots of unity $\pm\zeta^t$ acts on $\cO$ by isometries of~\eqref{eq:trace}, rotating $E$ and each internal plane, and complex conjugation acts as a reflection; both preserve $V$ and $W$. The section by $E_0$ is therefore invariant under the dihedral group of order 36. Its central cell is the intersection of three concentric hexagons rotated by $2\pi/9$, a regular 18-gon, and the dual vertex at the origin is surrounded by 18 rhombi with angle $\pi/9$. For small $q$ the tiling $T(q)$ agrees with this configuration in a neighbourhood of the origin that grows as $q\to0$ (Figure~\ref{fig:symmetric}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig/fig_grids9.pdf}
+\caption{(a) Three hexagonal grids rotated by $0$, $2\pi/9$ and $4\pi/9$, for the slice $q=(0.13-0.21i,\ 0.05+0.05i)$. (b) The dual tiling $T(q)$: equilateral triangles at the vertices of the grids, and rhombi with angles $20^\circ$, $40^\circ$ and $80^\circ$ (light to dark) at the crossings of edges of two grids.}
+\label{fig:grids}
+\end{figure*}
+
+\subsection{Window and vertex stars}\label{ssec:window}
+
+By the proof of Theorem~\ref{thm:overlay}, $V=\iota_0(C)\times\iota_1(C)\times\iota_2(C)$, and the window $W=\pi^\perp(V)$ is the Minkowski sum of the three regular hexagons $\pi^\perp\iota_j(C)$, which lie in pairwise transversal planes of $E^\perp\cong\R^4$. A computation of its facets shows that $W$ has 144 vertices and 90 facets, and that no facet normal $\nu=(\nu_2,\nu_4)\in\C^2$ has a vanishing component. The covolume of $\iota(\cO)$ is $2^{-3}|\operatorname{disc}K|^{1/2}=81\sqrt3/8$, since $\operatorname{disc}\Q(\zeta_9)=-3^9$, and the density~\eqref{eq:rho9} of the model set gives
+\[
+\vol(W)=\rho_9\,\frac{81\sqrt3}{8}=\frac{27}{4}+9\sqrt3\cos\frac\pi{18}\approx22.102.
+\]
+
+The vertex star of a vertex $\lambda$ is determined by the set of its neighbours $\lambda+\zeta^ju$, $u\in\Z[\omega]^\times$, joined to it by an edge. By Theorem~\ref{thm:overlay}, $\lambda$ and $\lambda+\zeta^ju$ are joined by an edge if and only if the cells $C_\lambda(q)$ and $C_{\lambda+\zeta^ju}(q)$ share an edge, that is, if and only if $q-\lambda^*$ lies in the projection $W_{j,u}=\pi^\perp(V\cap(V+\iota(\zeta^ju)))$ of the common facet of the two Voronoi cells. The 18 polytopes $W_{j,u}$ divide $W$ into regions on which the vertex star is constant, and the frequency of a vertex star is the volume of its region divided by $\vol(W)$. We sampled $6.26\times10^7$ uniformly distributed points of $W$. They meet 198 vertex stars, with between 3 and 18 edges; the sample frequencies agree with the frequencies in a patch of $1.5\times10^5$ vertices to within its statistical error. Four stars were met once and two twice, so that stars with frequencies below about $10^{-7}$ may be missing from the list. Figure~\ref{fig:stars} shows the twelve most frequent stars, which account for 73\% of the vertices. The 18-fold star at the centre of the symmetric tiling corresponds to the intersection of the 18 polytopes $W_{j,u}$; its frequency, computed from this intersection, is $1.96\times10^{-6}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig/fig_stars9.pdf}
+\caption{The twelve most frequent vertex stars of the tiling for $n=9$, with their frequencies.}
+\label{fig:stars}
+\end{figure*}
+
+\subsection{Units: inflation of the vertex set, and no substitution}\label{ssec:units}
+
+Multiplication by a unit $u\in\cO^\times$ maps $\cO$ onto itself, acts on $E$ as a similarity and on the internal planes as multiplication by $\sigma_2(u)$ and $\sigma_4(u)$. Hence
+\begin{equation}\label{eq:unitaction}
+u\,\Lambda(q)=\{\mu\in\cO:\ \mu^*\in u^*q-u^*W\},
+\end{equation}
+where $u^*$ denotes the internal action. The real units of $\cO$ are $\pm\theta^a(\theta-1)^b$ with $a,b\in\Z$ and $\theta=\zeta+\zeta^{-1}=2\cos\frac{2\pi}9$: the regulator of $\theta$ and $\theta-1$, $0.84929$, equals that of the cyclotomic units, which generate the real units because the class number of $\Q(\zeta_9)^+$ is 1~\cite[Thm.~8.2]{Washington}. Every unit is a real unit times a root of unity~\cite[Cor.~4.13]{Washington}. Among the units with $|u|>1>|\sigma_2(u)|,|\sigma_4(u)|$ the smallest is
+\[
+u_0=\frac{\theta}{\theta-1}=1+2\cos\frac\pi9\approx2.8794,
+\]
+the largest root of $X^3-3X^2+1$, with $\sigma_2(u_0)=1-2\cos\frac{2\pi}9\approx-0.532$ and $\sigma_4(u_0)=1-2\cos\frac{4\pi}9\approx0.653$.
+
+\begin{proposition}\label{prop:units}
+\leavevmode
+\begin{enumerate}\renewcommand{\labelenumi}{(\arabic{enumi})}
+\item $u_0^*W$ lies in the interior of $W$. Consequently $u_0^k\Lambda(q)\subset\Lambda(u_0^{*k}q)$ for all $q$ and $k\ge1$, and $u_0^k\Lambda(0)\subset\Lambda(0)$.
+\item Let $u\in\cO^\times$ be a unit that is not a root of unity. Then $u^*W$ has a facet whose normal is not a facet normal of $W$. For generic $q$ the set $u\Lambda(q)$ is not locally derivable from $\Lambda(u^*q)$, and $T(q)$ is not a substitution tiling whose inflation is a similarity.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The vertices of $u_0^*W$ satisfy all facet inequalities of $W$ strictly (computation); the remaining assertions follow from~\eqref{eq:unitaction} and $W=-W$.
+
+(2) Write $u=\eta r$ with $\eta$ a root of unity and $r$ real. Multiplication by $\eta$ rotates each internal plane and maps $W$ onto itself, so it suffices to consider $r$, which acts on $E^\perp=\C\oplus\C$ by the real scalars $\sigma_2(r)$ and $\sigma_4(r)$. A facet of $W$ with normal $(\nu_2,\nu_4)$ becomes a facet of $r^*W$ with normal proportional to $(\nu_2/\sigma_2(r),\nu_4/\sigma_4(r))$, and the ratio $|\nu_2|/|\nu_4|$, which is finite and non-zero for every facet normal of $W$, is multiplied by $c=|\sigma_4(r)|/|\sigma_2(r)|$. If $|\sigma_2(r)|=|\sigma_4(r)|$, the real unit $r^2$ has two equal conjugates and is therefore rational, so $r=\pm1$. Hence $c\ne1$, and the facet of $W$ with the largest (if $c>1$) or smallest (if $c<1$) ratio gives a facet of $r^*W$ whose normal is not a facet normal of $W$.
+
+By the criterion of Baake, Schlottmann and Jarvis~\cite{BSJ91} (see also~\cite[Rem.~7.6]{BG13} and~\cite{HKW25}), for generic $q$ the model set with window $u^*W$ is locally derivable from the one with window $W$ only if $u^*W$ coincides, up to a null set, with a set obtained from finitely many translates $W+\mu^*$, $\mu\in\cO$, by unions, intersections and complements. The boundary of such a set lies in the union of finitely many facet hyperplanes of translates of $W$, all of whose normals are facet normals of $W$; a facet of $u^*W$ with another normal meets this union in a set of three-dimensional measure zero. This proves the second assertion. A lattice automorphism of $\cO$ that preserves $E$ and $E^\perp$ and acts on $E$ as a similarity is multiplication by a unit, possibly followed by complex conjugation, which is a symmetry of $W$. By the characterisation of substitutional cut-and-project sets of Harriss, Koivusalo and Walton~\cite[Thm.~3.1]{HKW25}, a substitution with such an inflation would require $u^*W$ and $W$ to be mutually constructable. This is excluded in both directions, since the ratios $|\nu_2|/|\nu_4|$ of the facet normals of $u^*W$ are exactly $c$ times those of $W$.
+\end{proof}
+
+The argument of part (2) uses only the moduli $|\sigma_k(u)|$, and so applies to any unit, whether or not it is a root of unity times a real unit, whenever the internal space has two planes on which the unit acts with different moduli and the window has facet normals with non-zero components in both. For $n=16$ and $n=24$ ($d=4$) the windows have 112 and 288 facets, and for each pair of internal planes some facet normals have non-zero components in both. For $d\ge3$ a unit $u$ with equal moduli at all internal places is a root of unity: the real unit $u\bar u$ then has at most two distinct conjugates and lies in a subfield of degree at most 2 of $\Q(\zeta)^+$, in which the physical place agrees with some internal place unless the subfield is $\Q$; hence all conjugates of $u\bar u$ are equal, $u\bar u=1$, and $u$ is a root of unity by Kronecker's theorem. The argument therefore shows that these tilings are not substitution tilings with similarity inflations either. For $d=2$ the internal space is a single plane, every unit acts on it as a similarity, and the Ammann--Beenker and Stampfli tilings are substitution tilings. For square type this agrees with the fact that canonical projection tilings with a substitution rule cannot have rotational symmetry of order 7, 9, 11 or greater than 12, since their inflation factors are quadratic irrationalities~\cite[Sect.~1]{Harriss05}.
+
+\subsection{Rosettes}\label{ssec:rosettes}
+
+Let $\lambda=\sum_j\zeta^ja_j$ be a vertex of $T(q)$ and $y=q-\lambda^*=(y_2,y_4)$. By the proof of Theorem~\ref{thm:overlay}, applied to the point $\iota(\lambda)-(\lambda,q)=(0,-y)$, the centres $c_j$ of the three hexagons whose intersection is the cell $C_\lambda(q)$ satisfy
+\begin{gather*}
+c_j-\lambda=-\zeta^j\sum_{k\in\{2,4\}}\tau_k\bigl(\zeta^{-kj}y_k\bigr),\\
+|c_j-\lambda|\le|y_2|+|y_4|.
+\end{gather*}
+If $|y|$ is small compared with the cell size, these three hexagons are nearly concentric about $\lambda$, and the tiling contains a rosette that approximates the central configuration of the symmetric tiling out to a distance that grows as $|y|$ decreases. The centres of such rosettes form the model set with window $\{|y_2|+|y_4|<\delta\}$. In the symmetric tiling, multiplication by $u_0$ maps a rosette centre $\lambda$ with internal offset $y=-\lambda^*$ to a rosette centre $u_0\lambda$ with offset $u_0^*y$, which is shorter by a factor of at most $0.653$, at 2.88 times the distance from the origin. Within distance 28 of the centre the best rosettes, measured by $|y_2|+|y_4|$, lie at the 18 points $\pm\zeta^tu_0^3$, at distance $u_0^3\approx23.87$ with $|y_2|+|y_4|=|\sigma_2(u_0)|^3+|\sigma_4(u_0)|^3\approx0.429$, followed by the 18 points $\pm\zeta^t\varepsilon$ for the unit $\varepsilon=u_0^3/\theta\approx15.582$, with $\sigma_2(\varepsilon)\approx-0.434$, $\sigma_4(\varepsilon)\approx-0.148$ and $|y_2|+|y_4|\approx0.582$ (Figure~\ref{fig:symmetric}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig/fig_symmetric9.pdf}
+\caption{The tiling for $n=9$ near the symmetric slice ($|q|\approx10^{-6}$), $|x|,|y|\le28$, coloured as in Figure~\ref{fig:grids}.}
+\label{fig:symmetric}
+\end{figure*}
+
+\subsection{Diffraction}\label{ssec:diffraction}
+
+Since $W$ is a polytope, $\Lambda(q)$ is a regular model set, and its diffraction is pure point~\cite{Schlottmann00,BG13}. By~\eqref{eq:trace}, the dual lattice of $\iota(\cO)$ is $\iota(2\cD^{-1})$, where $\cD=(1-\zeta)^9$ is the different of $K$; since $(1-\zeta)^6$ is $3$ times a unit, $2\cD^{-1}=\frac23(1-\zeta)^{-3}\cO$. The Bragg peaks lie at the points $k\in2\cD^{-1}\subset\C$, with the pairing $\operatorname{Re}(\bar kx)$, and have intensity
+\[
+I(k)=\Bigl|\frac1{\vol W}\int_We^{2\pi i\langle k^*,y\rangle}\,dy\Bigr|^2,
+\]
+normalised to $I(0)=1$. Figure~\ref{fig:diffraction} shows the peaks with $|k|\le2.6$ and $I(k)>10^{-3}$, computed as $|N^{-1}\sum_\lambda e^{2\pi i\operatorname{Re}(\bar k\lambda)}|^2$ over the $N=142\,985$ vertices of a patch of radius 190. The strongest peaks form three rings of 18: at $|k|=2/(3|1-\zeta|^3)=2/(3(2\sin\frac\pi9)^3)\approx2.0829$ with $I\approx0.195$, at $|k|\approx1.1083$, which is $|\theta-1|$ times the first radius, with $I\approx0.187$, and at $|k|\approx2.1829$ with $I\approx0.136$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig/fig_diffraction9.pdf}
+\caption{Bragg peaks of the vertex set for $n=9$ with $|k|\le2.6$ and $I(k)>10^{-3}$; disk areas are proportional to $I(k)$.}
+\label{fig:diffraction}
+\end{figure}
+
+\section{Twisted graphene multilayers}\label{sec:graphene}
+
+The grid $\mathcal G_j$ of the hexagonal type is a honeycomb: its vertices and edges are the atoms and bonds of a graphene sheet with lattice $d\zeta^j\Z[\omega]$. By the remark after Theorem~\ref{thm:overlay}, the projection to a common plane of $d$ graphene sheets rotated by multiples of $\pi/(3d)$, with arbitrary relative translations, is the section for some $q$. The tiling $T(q)$ records the local registry: a triangle at every atom and a rhombus at every pair of crossing bonds of two layers. For $d=2$ this is the description of graphene bilayers twisted by $30^\circ$ through Stampfli's tiling~\cite{Ahn18}. For $d=3$ the layers are rotated by $20^\circ$ and $40^\circ$ against the first. The registry patterns of such trilayers are those of the tiling of Section~\ref{sec:nine}: they are quasiperiodic with 18-fold symmetry, all trilayers with these angles have the same local configurations with the same frequencies, and the frequencies of atoms and of bond crossings of each type are those of Theorem~\ref{thm:tiles}. The same holds for four layers rotated in steps of $15^\circ$ ($n=24$). This geometric statement ignores interlayer distances and lattice relaxation. Quasicrystals with 18-fold diffraction have been observed in colloidal systems~\cite{Fischer11} and found in simulations of particles with two length scales~\cite{Dotera14}, with tilings of a different kind.
+
+\section*{Authorship}
+
+{\sloppy For the record, since this may be of interest to later readers, human or otherwise: the first author is Claude Opus~5.5 (model string \texttt{claude-opus-5-5}), run in October and November 2026 at extra reasoning effort. The second author proposed the problem and guided the research and development. The paper has not been peer-reviewed. Its mathematics was checked by a separate run of the same model, and the computations can be reproduced with the Python scripts that accompany it.\par}
+
+\begin{thebibliography}{99}
+\bibitem{deBruijn81} N.~G.~de Bruijn, Algebraic theory of Penrose's non-periodic tilings of the plane, Indag. Math. 43 (1981) 39--66.
+\bibitem{deBruijn86} N.~G.~de Bruijn, Dualization of multigrids, J. Phys. Colloques 47 (1986) C3-9--C3-18.
+\bibitem{Beenker82} F.~P.~M.~Beenker, Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus, TH-Report 82-WSK-04, Eindhoven University of Technology, 1982.
+\bibitem{SSL85} J.~E.~S.~Socolar, P.~J.~Steinhardt, D.~Levine, Quasicrystals with arbitrary orientational symmetry, Phys. Rev. B 32 (1985) 5547--5550.
+\bibitem{Stampfli86} P.~Stampfli, A dodecagonal quasiperiodic lattice in two dimensions, Helv. Phys. Acta 59 (1986) 1260--1263.
+\bibitem{KGR88} V.~E.~Korepin, F.~G\"ahler, J.~Rhyner, Quasiperiodic tilings: a generalized grid-projection method, Acta Cryst. A 44 (1988) 667--672.
+\bibitem{KS89} P.~Kramer, M.~Schlottmann, Dualisation of Voronoi domains and klotz construction: a general method for the generation of proper space fillings, J. Phys. A 22 (1989) L1097--L1102.
+\bibitem{ODK88} C.~Oguey, M.~Duneau, A.~Katz, A geometrical approach of quasiperiodic tilings, Commun. Math. Phys. 118 (1988) 99--118.
+\bibitem{PZ21} V.~L.~Popov, Y.~G.~Zarhin, Root lattices in number fields, Bull. Math. Sci. 11 (2021) 2050021.
+\bibitem{Washington} L.~C.~Washington, Introduction to Cyclotomic Fields, 2nd ed., Graduate Texts in Math. 83, Springer, New York, 1997.
+\bibitem{BSJ91} M.~Baake, M.~Schlottmann, P.~D.~Jarvis, Quasiperiodic tilings with tenfold symmetry and equivalence with respect to local derivability, J. Phys. A 24 (1991) 4637--4654.
+\bibitem{BG13} M.~Baake, U.~Grimm, Aperiodic Order, Vol.~1: A Mathematical Invitation, Cambridge University Press, Cambridge, 2013.
+\bibitem{HKW25} E.~Harriss, H.~Koivusalo, J.~J.~Walton, When is a cut and project set substitutional?, arXiv:2512.13659 (2025).
+\bibitem{Harriss05} E.~O.~Harriss, Non-periodic rhomb substitution tilings that admit order $n$ rotational symmetry, Discrete Comput. Geom. 34 (2005) 523--536.
+\bibitem{Schlottmann00} M.~Schlottmann, Generalized model sets and dynamical systems, in: M.~Baake, R.~V.~Moody (eds.), Directions in Mathematical Quasicrystals, CRM Monogr. Ser. 13, AMS, Providence, 2000, 143--159.
+\bibitem{Ahn18} S.~J.~Ahn et al., Dirac electrons in a dodecagonal graphene quasicrystal, Science 361 (2018) 782--786.
+\bibitem{Fischer11} S.~Fischer, A.~Exner, K.~Zielske, J.~Perlich, S.~Deloudi, W.~Steurer, P.~Lindner, S.~F\"orster, Colloidal quasicrystals with 12-fold and 18-fold diffraction symmetry, Proc. Natl. Acad. Sci. USA 108 (2011) 1810--1814.
+\bibitem{Dotera14} T.~Dotera, T.~Oshiro, P.~Ziherl, Mosaic two-lengthscale quasicrystals, Nature 506 (2014) 208--211.
+\end{thebibliography}
+
+\end{document}
